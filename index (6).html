@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stranger Things</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1a0000">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Benguiat:wght@700&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Creepster&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0000 50%, #0a0a0a 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-family: 'Courier New', monospace;
+        }
+
+        .stranger-title {
+            font-family: 'Creepster', cursive;
+            font-size: clamp(3rem, 10vw, 8rem);
+            color: #ff0000;
+            text-shadow: 
+                0 0 10px #ff0000,
+                0 0 20px #ff0000,
+                0 0 40px #ff0000,
+                0 0 80px #ff0000,
+                0 0 120px #ff0000;
+            letter-spacing: 0.1em;
+            animation: flicker 3s infinite alternate;
+        }
+
+        .things-title {
+            font-family: 'Creepster', cursive;
+            font-size: clamp(2rem, 8vw, 6rem);
+            color: #ff0000;
+            text-shadow: 
+                0 0 10px #ff0000,
+                0 0 20px #ff0000,
+                0 0 40px #ff0000;
+            letter-spacing: 0.3em;
+            animation: flicker 2.5s infinite alternate-reverse;
+        }
+
+        @keyframes flicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+                opacity: 1;
+                text-shadow: 
+                    0 0 10px #ff0000,
+                    0 0 20px #ff0000,
+                    0 0 40px #ff0000,
+                    0 0 80px #ff0000;
+            }
+            20%, 24%, 55% {
+                opacity: 0.8;
+                text-shadow: none;
+            }
+        }
+
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            background: #ff3333;
+            border-radius: 50%;
+            animation: float 15s infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .upside-down {
+            transform: rotate(180deg);
+            filter: hue-rotate(180deg) saturate(0.5);
+        }
+
+        .card {
+            background: rgba(20, 0, 0, 0.8);
+            border: 2px solid #ff0000;
+            box-shadow: 
+                0 0 10px rgba(255, 0, 0, 0.3),
+                inset 0 0 20px rgba(255, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: 
+                0 0 30px rgba(255, 0, 0, 0.6),
+                inset 0 0 30px rgba(255, 0, 0, 0.2);
+            transform: scale(1.02);
+        }
+
+        .glow-btn {
+            background: linear-gradient(135deg, #8b0000, #ff0000);
+            border: none;
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .glow-btn:hover {
+            box-shadow: 
+                0 0 20px #ff0000,
+                0 0 40px #ff0000,
+                0 0 60px #ff0000;
+        }
+
+        .glow-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shine 2s infinite;
+        }
+
+        @keyframes shine {
+            to {
+                left: 100%;
+            }
+        }
+
+        .lights {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .light {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            animation: colorChange 3s infinite;
+        }
+
+        @keyframes colorChange {
+            0% { background: #ff0000; box-shadow: 0 0 20px #ff0000; }
+            25% { background: #00ff00; box-shadow: 0 0 20px #00ff00; }
+            50% { background: #0000ff; box-shadow: 0 0 20px #0000ff; }
+            75% { background: #ffff00; box-shadow: 0 0 20px #ffff00; }
+            100% { background: #ff0000; box-shadow: 0 0 20px #ff0000; }
+        }
+
+        .alphabet-wall {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(40px, 1fr));
+            gap: 10px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .letter {
+            font-size: 2rem;
+            color: #666;
+            text-align: center;
+            padding: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+        }
+
+        .letter.active {
+            color: #ff0000;
+            text-shadow: 0 0 20px #ff0000;
+            animation: pulse 0.5s ease;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+
+        .demogorgon {
+            font-size: 8rem;
+            animation: breathe 3s infinite ease-in-out;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 20px #ff0000); }
+            50% { transform: scale(1.1); filter: drop-shadow(0 0 40px #ff0000); }
+        }
+
+        .vine {
+            position: fixed;
+            width: 3px;
+            background: linear-gradient(to bottom, transparent, #2a0000, #4a0000, #2a0000, transparent);
+            animation: grow 10s infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes grow {
+            0%, 100% { height: 0; opacity: 0; }
+            50% { height: 100vh; opacity: 0.5; }
+        }
+
+        /* Music visualizer */
+        .visualizer {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 4px;
+            height: 60px;
+        }
+
+        .bar {
+            width: 8px;
+            background: linear-gradient(to top, #ff0000, #ff6600);
+            animation: bounce 0.5s ease infinite alternate;
+        }
+
+        @keyframes bounce {
+            to { height: 100%; }
+        }
+    </style>
+</head>
+<body class="text-white">
+    <!-- Floating Particles -->
+    <div id="particles"></div>
+
+    <!-- Vines from Upside Down -->
+    <div id="vines"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-sm border-b border-red-900">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <span class="text-red-500 font-bold text-xl tracking-widest">ST</span>
+            <div class="flex gap-6 text-sm tracking-wider">
+                <a href="#home" class="hover:text-red-500 transition">HOME</a>
+                <a href="#characters" class="hover:text-red-500 transition">CHARACTERS</a>
+                <a href="#wall" class="hover:text-red-500 transition">WALL</a>
+                <a href="#upside-down" class="hover:text-red-500 transition">UPSIDE DOWN</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex flex-col items-center justify-center text-center px-4 pt-20">
+        <div class="mb-8">
+            <h1 class="stranger-title">STRANGER</h1>
+            <h2 class="things-title">THINGS</h2>
+        </div>
+        
+        <!-- Christmas Lights -->
+        <div class="lights mb-12">
+            <div class="light" style="animation-delay: 0s;"></div>
+            <div class="light" style="animation-delay: 0.2s;"></div>
+            <div class="light" style="animation-delay: 0.4s;"></div>
+            <div class="light" style="animation-delay: 0.6s;"></div>
+            <div class="light" style="animation-delay: 0.8s;"></div>
+            <div class="light" style="animation-delay: 1s;"></div>
+            <div class="light" style="animation-delay: 1.2s;"></div>
+            <div class="light" style="animation-delay: 1.4s;"></div>
+        </div>
+
+        <p class="text-gray-400 text-xl mb-8 max-w-xl">
+            Friends don't lie. Welcome to Hawkins, Indiana - where the supernatural meets the ordinary.
+        </p>
+
+        <button class="glow-btn rounded" onclick="enterUpsideDown()">
+            Enter The Upside Down
+        </button>
+
+        <!-- Music Visualizer -->
+        <div class="visualizer mt-12">
+            <div class="bar" style="animation-delay: 0.1s; height: 20px;"></div>
+            <div class="bar" style="animation-delay: 0.2s; height: 35px;"></div>
+            <div class="bar" style="animation-delay: 0.3s; height: 25px;"></div>
+            <div class="bar" style="animation-delay: 0.4s; height: 45px;"></div>
+            <div class="bar" style="animation-delay: 0.5s; height: 30px;"></div>
+            <div class="bar" style="animation-delay: 0.6s; height: 50px;"></div>
+            <div class="bar" style="animation-delay: 0.7s; height: 35px;"></div>
+            <div class="bar" style="animation-delay: 0.8s; height: 25px;"></div>
+        </div>
+    </section>
+
+    <!-- Characters Section -->
+    <section id="characters" class="py-20 px-4">
+        <h2 class="text-4xl text-center text-red-500 mb-12 tracking-widest">THE PARTY</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+            <div class="card rounded-lg p-6 text-center">
+                <div class="text-6xl mb-4">👧</div>
+                <h3 class="text-xl text-red-400 mb-2">Eleven</h3>
+                <p class="text-gray-400 text-sm">Psychokinetic powers. Loves Eggos.</p>
+            </div>
+            <div class="card rounded-lg p-6 text-center">
+                <div class="text-6xl mb-4">👦</div>
+                <h3 class="text-xl text-red-400 mb-2">Mike Wheeler</h3>
+                <p class="text-gray-400 text-sm">The leader. Dungeon Master.</p>
+            </div>
+            <div class="card rounded-lg p-6 text-center">
+                <div class="text-6xl mb-4">🧢</div>
+                <h3 class="text-xl text-red-400 mb-2">Dustin</h3>
+                <p class="text-gray-400 text-sm">The heart. Science enthusiast.</p>
+            </div>
+            <div class="card rounded-lg p-6 text-center">
+                <div class="text-6xl mb-4">📻</div>
+                <h3 class="text-xl text-red-400 mb-2">Lucas</h3>
+                <p class="text-gray-400 text-sm">The realist. Always prepared.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Alphabet Wall -->
+    <section id="wall" class="py-20 px-4">
+        <h2 class="text-4xl text-center text-red-500 mb-4 tracking-widest">THE WALL</h2>
+        <p class="text-center text-gray-400 mb-12">Click the letters to send a message</p>
+        
+        <div class="alphabet-wall" id="alphabetWall">
+            <!-- Letters will be generated by JS -->
+        </div>
+
+        <div class="mt-8 text-center">
+            <p class="text-2xl text-red-500 tracking-widest min-h-[40px]" id="message"></p>
+            <button class="mt-4 px-6 py-2 border border-red-500 text-red-500 hover:bg-red-500 hover:text-white transition rounded" onclick="clearMessage()">
+                Clear Message
+            </button>
+        </div>
+    </section>
+
+    <!-- Upside Down Section -->
+    <section id="upside-down" class="py-20 px-4 relative overflow-hidden">
+        <div class="text-center">
+            <div class="demogorgon mb-8">🌸</div>
+            <h2 class="text-4xl text-red-500 mb-8 tracking-widest">THE UPSIDE DOWN</h2>
+            <p class="text-gray-400 max-w-xl mx-auto mb-8">
+                A dimension that exists in parallel to the human world. Dark, cold, and filled with decay. 
+                Home to the Demogorgon and the Mind Flayer.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                <div class="card rounded-lg p-6">
+                    <h3 class="text-red-400 text-xl mb-2">🦇 Demobats</h3>
+                    <p class="text-gray-400 text-sm">Flying creatures that hunt in swarms</p>
+                </div>
+                <div class="card rounded-lg p-6">
+                    <h3 class="text-red-400 text-xl mb-2">🕸️ Mind Flayer</h3>
+                    <p class="text-gray-400 text-sm">The shadow monster controlling all</p>
+                </div>
+                <div class="card rounded-lg p-6">
+                    <h3 class="text-red-400 text-xl mb-2">🌀 Gates</h3>
+                    <p class="text-gray-400 text-sm">Portals between dimensions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-red-900 text-center">
+        <p class="text-gray-500">Hawkins, Indiana • 1983-1986</p>
+        <p class="text-red-500 mt-2 tracking-widest">FRIENDS DON'T LIE</p>
+    </footer>
+
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.width = Math.random() * 5 + 2 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // Create vines
+        function createVines() {
+            const container = document.getElementById('vines');
+            for (let i = 0; i < 5; i++) {
+                const vine = document.createElement('div');
+                vine.className = 'vine';
+                vine.style.left = Math.random() * 100 + 'vw';
+                vine.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(vine);
+            }
+        }
+
+        // Generate alphabet wall
+        function createAlphabetWall() {
+            const wall = document.getElementById('alphabetWall');
+            const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            
+            alphabet.split('').forEach((letter, index) => {
+                const div = document.createElement('div');
+                div.className = 'letter';
+                div.textContent = letter;
+                div.style.animationDelay = (index * 0.1) + 's';
+                div.onclick = () => addLetter(letter, div);
+                wall.appendChild(div);
+            });
+        }
+
+        // Add letter to message
+        let currentMessage = '';
+        function addLetter(letter, element) {
+            currentMessage += letter;
+            document.getElementById('message').textContent = currentMessage;
+            element.classList.add('active');
+            setTimeout(() => element.classList.remove('active'), 500);
+        }
+
+        function clearMessage() {
+            currentMessage = '';
+            document.getElementById('message').textContent = '';
+        }
+
+        // Enter Upside Down effect
+        function enterUpsideDown() {
+            document.body.classList.toggle('upside-down');
+            setTimeout(() => {
+                document.body.classList.toggle('upside-down');
+            }, 3000);
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Initialize
+        createParticles();
+        createVines();
+        createAlphabetWall();
+
+        // Register Service Worker for PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js').catch(() => {
+                    console.log('Service Worker not available');
+                });
+            });
+        }
+    </script>
+</body>
+</html>
